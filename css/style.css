@@ -13,9 +13,9 @@ body {
 .part2 {
   grid-area: menu;
   width: 10vw;
-  background-color: rgb(255, 255, 255, 0.3);
 }
 .part3 {
+  padding-top: 4rem;
   grid-area: main;
   width: 80vw;
 }
@@ -34,24 +34,45 @@ a.nav-item {
   background-attachment: fixed;
   background-repeat: no-repeat;
   background-position: 40% 40%;
-  background-size: cover;
-  -moz-background-size: cover;
-  -o-background-size: cover;
-  -webkit-background-size: cover;
+  background-size: cover !important;
+  -moz-background-size: cover !important;
+  -o-background-size: cover !important;
+  -webkit-background-size: cover !important;
 }
 
 #big-logo {
   margin-top: 12vh;
+  height: 72vh;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+#big-logo img {
+  display: block;
+  flex: 0 1 420px;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  object-fit: contain;
 }
 #small-logo {
   border: 1px solid white;
   margin-bottom: 5px;
+  padding: 0.6rem 0.4rem 0.4rem;
 }
 
 /* navigation */
 #bootstrap-overrides .navbar {
   background-color: rgba(119, 108, 108, 0.5);
-  height: 9vh;
+  height: 12vh;
+  display: flex;
+  align-items: center;
 }
 #bootstrap-overrides .navbar .nav-item {
   color: white;
@@ -60,12 +81,30 @@ a.nav-item {
   font-size: 2rem;
 }
 
+#bootstrap-overrides .small-logo-link #small-logo {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 15px;
+  display: block;
+  height: 50%;
+  margin: 0;
+  line-height: normal;
+}
+
+#small-logo {
+  display: block;
+  border: 1px solid white;
+  padding: 0.6rem 0.4rem 0.4rem;
+  margin: 0;
+}
+
 .part2 nav {
   background-color: transparent;
   padding-top: 50px;
   padding-left: 20px;
   position: fixed;
-  top: 9vh;
+  top: 12vh;
   bottom: 0;
   z-index: 1000;
   transition: all ease-in-out 500ms;
@@ -87,6 +126,7 @@ nav > #side-menu {
   padding-top: 5vh;
 }
 nav#menu {
+  box-sizing: border-box;
   background-color: rgba(119, 108, 108, 0.5);
   font-weight: 500;
   font-family: "Zen Kaku Gothic Antique", sans-serif;
@@ -103,7 +143,7 @@ nav#menu {
   height: 10vw;
   padding: 3vh;
   position: fixed;
-  top: 9vh;
+  top: 12vh;
   left: 0;
   z-index: 1050;
   cursor: pointer;
@@ -125,7 +165,7 @@ nav#menu {
   cursor: pointer;
   transition: all 0.5s ease-in-out;
   -webkit-transition: all ease-in-out 500ms;
-  border: 3px solid #fff;
+  border: 1px solid #fff;
   border-radius: 7px;
   box-shadow: 0px 0px 2px rgba(255, 250, 250);
 }
@@ -159,7 +199,7 @@ nav#menu {
 
 /* ANIMATION */
 .menu-btn.open {
-  border: 3px solid rgba(251, 251, 251, 0.1);
+  border: 1px solid rgba(251, 251, 251, 0.1);
   box-shadow: 0px 0px 4px rgba(255, 250, 250, 0.2);
 }
 .menu-btn.open .menu-btn_burger {
@@ -201,7 +241,7 @@ nav#menu {
   border-radius: 50%;
 }
 
-.header-text p {
+.header-text span {
   font-size: 22px;
   font-weight: 500;
   color: rgb(246, 248, 250);
@@ -235,24 +275,20 @@ nav#menu {
     height: 280px;
     width: 280px;
   }
-  .header-text p {
+  .header-text span {
     font-size: 19.5px;
   }
 }
 
 @media screen and (max-width: 992px) {
-  #big-logo {
-    width: 550px;
-  }
+
   .grid-wrapper {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media screen and (max-width: 772px) {
-  #big-logo {
-    width: 420px;
-  }
+  
 
   .header-text,
   .item > img {
@@ -260,16 +296,28 @@ nav#menu {
     height: 250px;
     width: 250px;
   }
-  .header-text p {
+  .header-text span {
     font-size: 17px;
   }
 }
 
 @media screen and (max-width: 600px) {
-  #big-logo {
-    width: 300px;
-  }
+  
   .grid-wrapper {
     grid-template-columns: repeat(1, 1fr);
   }
+}
+
+#bootstrap-overrides .navbar-fixed-top {
+  left: 0;
+  right: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#bootstrap-overrides .navbar {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
 }
